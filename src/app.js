@@ -4,6 +4,8 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 
+import authRoutes from "./routes/authRoutes.js";
+
 const app = express();
 
 // Middleware
@@ -12,7 +14,7 @@ app.use(cors());
 app.use(helmet());
 app.use(morgan("dev"));
 
-// Health check API
+// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
@@ -21,5 +23,7 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Export the Express application
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
 export default app;
